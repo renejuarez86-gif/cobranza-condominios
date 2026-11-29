@@ -650,9 +650,9 @@
     </div>
     <div class="card login-card">
       <h2>Iniciar sesión</h2>
-      <p class="hint">Ingresa con el correo y contraseña que te compartieron.</p>
+      <p class="hint">Ingrese con el correo y la contraseña que le compartieron.</p>
       <label for="email">Correo electrónico</label>
-      <input type="email" id="email" placeholder="tu@correo.com" />
+      <input type="email" id="email" placeholder="correo@ejemplo.com" />
       <label for="password">Contraseña</label>
       <input type="password" id="password" placeholder="••••••••" />
       <button class="primary" id="loginBtn">Entrar</button>
@@ -678,7 +678,7 @@
     <!-- ===== INDICADORES EJECUTIVOS ===== -->
     <div class="card">
       <h3>📊 Indicadores ejecutivos</h3>
-      <p class="hint">Vista rápida de qué tan sana está la cobranza de tu(s) condominio(s).</p>
+      <p class="hint">Vista rápida de qué tan sana está la cobranza de su(s) condominio(s).</p>
       <div class="exec-grid">
         <div class="exec-block">
           <h4>% de recuperación</h4>
@@ -703,7 +703,7 @@
     <!-- ===== SEGUIMIENTO DE DEUDORES ===== -->
     <div class="card">
       <h3>🧭 Seguimiento de deudores por etapa</h3>
-      <p class="hint">De adeudo detectado a pago confirmado — dónde está atorada tu cartera y cuánto dinero representa cada etapa.</p>
+      <p class="hint">De adeudo detectado a pago confirmado — dónde está detenida su cartera y cuánto dinero representa cada etapa.</p>
       <div class="chart-wrap chart-wrap-tall"><canvas id="chartEmbudo"></canvas></div>
     </div>
 
@@ -738,7 +738,7 @@
     <!-- ===== PAGOS POR CONFIRMAR ===== -->
     <div class="card">
       <h3>💰 Pagos reportados por confirmar</h3>
-      <p class="hint">Cuando un residente avisa por WhatsApp que ya pagó, aparece aquí. Verifica tu estado de cuenta bancario, ajusta el monto si hace falta, y confirma o rechaza.</p>
+      <p class="hint">Cuando un residente avisa por WhatsApp que ya pagó, aparece aquí. Verifique su estado de cuenta bancario, ajuste el monto si hace falta y confirme o rechace.</p>
       <div id="pagosPendientesWrap"><p class="empty">Cargando…</p></div>
     </div>
 
@@ -755,7 +755,7 @@
 
     <div class="card" id="bajasCard" style="display:none;">
       <h3>🗂 Residentes dados de baja</h3>
-      <p class="hint">Residentes que ya no venían en el archivo de morosidad y se dieron de baja al cargarlo. Lexia no los contacta y no cuentan en los indicadores. Su historial se conserva; si alguno vuelve a estar en mora, aparecerá de nuevo al subirlo en el archivo, o puedes reactivarlo aquí.</p>
+      <p class="hint">Residentes que ya no venían en el archivo de morosidad y se dieron de baja al cargarlo. Lexia no los contacta y no cuentan en los indicadores. Su historial se conserva; si alguno vuelve a estar en mora, aparecerá de nuevo al subirlo en el archivo, o puede reactivarlo aquí.</p>
       <div class="tablewrap" id="bajasWrap"></div>
     </div>
 
@@ -766,11 +766,11 @@
 
     <div class="card solo-escritura">
       <h3>📋 Subir archivo mensual de morosidad</h3>
-      <p class="hint">Sube el archivo Excel (.xlsx) de recuperación de cartera. Los residentes se agregarán o actualizarán automáticamente en el condominio seleccionado arriba — nunca se tocan los datos de otros condominios. Incluye siempre a todos los residentes con adeudo: quien ya estaba cargado y no venga en el archivo se te propondrá dar de baja.</p>
+      <p class="hint">Suba el archivo Excel (.xlsx) de recuperación de cartera. Los residentes se agregarán o actualizarán automáticamente en el condominio seleccionado arriba — nunca se tocan los datos de otros condominios. Incluya siempre a todos los residentes con adeudo: a quien ya estaba cargado y no venga en el archivo se le propondrá dar de baja.</p>
 
       <div style="margin:10px 0 14px; padding:10px 12px; border-radius:8px; background:var(--color-surface-alt); border:1px solid var(--color-border); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;">
         <a class="btn-mini btn-confirmar" href="plantillas/Plantilla_Oficial_Carga_Morosidad_Lexia.xlsx" download style="text-decoration:none;">📥 Descargar plantilla oficial (en blanco)</a>
-        <span class="muted">Recomendado: usa únicamente este formato para que la información se cargue correctamente. No cambies los nombres de las columnas ni de las hojas.</span>
+        <span class="muted">Recomendado: use únicamente este formato para que la información se cargue correctamente. No cambie los nombres de las columnas ni de las hojas.</span>
       </div>
 
       <div class="file-selection-area">
@@ -787,7 +787,7 @@
         </div>
       </div>
 
-      <button class="btn-process" id="btnProcess">🚀 Procesar y cargar a Supabase</button>
+      <button class="btn-process" id="btnProcess">🚀 Procesar archivo</button>
 
       <div class="alert alert-error" id="alertError"></div>
 
@@ -809,12 +809,12 @@
     </div>
 
     <div class="card solo-escritura">
-      <h3>🏦 Actualizar datos bancarios y reglas de negociación de tu condominio</h3>
-      <p class="hint">Sube la misma plantilla (pestaña "Datos del Condominio") para actualizar la cuenta bancaria, enganche o condonación del condominio que tienes seleccionado arriba. Solo se actualiza TU condominio, sin importar qué otras filas traiga el archivo — nunca se toca el de otro administrador. No se usa para dar de alta un condominio nuevo (eso lo hace Kadena).</p>
+      <h3>🏦 Actualizar datos bancarios y reglas de negociación de su condominio</h3>
+      <p class="hint">Suba la misma plantilla (pestaña "Datos del Condominio") para actualizar la cuenta bancaria, enganche o condonación del condominio que tiene seleccionado arriba. Solo se actualiza SU condominio, sin importar qué otras filas traiga el archivo; nunca se toca el de otro administrador. No se usa para dar de alta un condominio nuevo (eso lo hace el equipo de Lexia).</p>
 
       <div style="margin:10px 0 14px; padding:10px 12px; border-radius:8px; background:var(--color-surface-alt); border:1px solid var(--color-border); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;">
         <a class="btn-mini btn-confirmar" href="plantillas/Plantilla_Oficial_Carga_Morosidad_Lexia.xlsx" download style="text-decoration:none;">📥 Descargar plantilla oficial (en blanco)</a>
-        <span class="muted">Recomendado: usa únicamente este formato para que la información se cargue correctamente. No cambies los nombres de las columnas ni de las hojas.</span>
+        <span class="muted">Recomendado: use únicamente este formato para que la información se cargue correctamente. No cambie los nombres de las columnas ni de las hojas.</span>
       </div>
 
       <div class="file-selection-area">
@@ -873,7 +873,7 @@
 
     <div class="card">
       <h3>⏸ Pausa de Lexia por Administración</h3>
-      <p class="hint">Si una Administración no está al corriente con su pago, aquí puedes detener a Lexia para todos sus condominios a la vez. En pausa, Lexia no envía mensajes iniciales ni recordatorios, y si un residente escribe le responde un mensaje neutro (sin datos de pago). Al reanudar, la secuencia continúa donde se quedó en la siguiente corrida automática (lunes a sábado).</p>
+      <p class="hint">Si una Administración no está al corriente con su pago, aquí puede detener a Lexia para todos sus condominios a la vez. En pausa, Lexia no envía mensajes iniciales ni recordatorios, y si un residente escribe le responde un mensaje neutro (sin datos de pago). Al reanudar, la secuencia continúa donde se quedó en la siguiente corrida automática (lunes a sábado).</p>
       <div class="tablewrap" id="pausaAdminWrap"><p class="empty">Cargando…</p></div>
     </div>
 
@@ -885,11 +885,11 @@
 
     <div class="card">
       <h3>🏦 Cargar datos bancarios y reglas de negociación por condominio</h3>
-      <p class="hint">Sube la plantilla de Excel (pestaña "Datos del Condominio") para dar de alta un condominio nuevo o actualizar su cuenta bancaria, enganche y condonación. Puede traer una fila o varias — cada fila crea o actualiza un condominio, según su ID_Condominio. No hace falta seleccionar un condominio arriba: cada fila trae el suyo.</p>
+      <p class="hint">Suba la plantilla de Excel (pestaña "Datos del Condominio") para dar de alta un condominio nuevo o actualizar su cuenta bancaria, enganche y condonación. Puede traer una fila o varias — cada fila crea o actualiza un condominio, según su ID_Condominio. No hace falta seleccionar un condominio arriba: cada fila trae el suyo.</p>
 
       <div style="margin:10px 0 14px; padding:10px 12px; border-radius:8px; background:var(--color-surface-alt); border:1px solid var(--color-border); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;">
         <a class="btn-mini btn-confirmar" href="plantillas/Plantilla_Oficial_Carga_Morosidad_Lexia.xlsx" download style="text-decoration:none;">📥 Descargar plantilla oficial (en blanco)</a>
-        <span class="muted">Recomendado: usa únicamente este formato para que la información se cargue correctamente. No cambies los nombres de las columnas ni de las hojas.</span>
+        <span class="muted">Recomendado: use únicamente este formato para que la información se cargue correctamente. No cambie los nombres de las columnas ni de las hojas.</span>
       </div>
 
       <div class="file-selection-area">
@@ -906,7 +906,7 @@
         </div>
       </div>
 
-      <button class="btn-process" id="btnProcessCondo">🚀 Procesar y cargar a Supabase</button>
+      <button class="btn-process" id="btnProcessCondo">🚀 Procesar archivo</button>
 
       <div class="alert alert-error" id="alertErrorCondo"></div>
 
@@ -1027,10 +1027,10 @@
     $('loginError').style.display = 'none';
     const email = $('email').value.trim();
     const password = $('password').value;
-    if (!email || !password) { return showLoginError('Escribe tu correo y tu contraseña.'); }
+    if (!email || !password) { return showLoginError('Escriba su correo y su contraseña.'); }
 
     const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) { return showLoginError('No pudimos iniciar sesión. Revisa tu correo y contraseña.'); }
+    if (error) { return showLoginError('No pudimos iniciar sesión. Revise su correo y contraseña.'); }
     await afterLogin();
   });
 
@@ -1098,7 +1098,7 @@
       .eq('user_id', uid);
 
     if (linksErr || !links || !links.length) {
-      showLoginError('Tu usuario no está vinculado a ningún condominio todavía. Avisa al equipo técnico.');
+      showLoginError('Su usuario no está vinculado a ningún condominio todavía. Avise al equipo de Lexia.');
       await supabaseClient.auth.signOut();
       return;
     }
@@ -1374,7 +1374,7 @@
       .eq('estado_contacto', 'Programado')
       .select('id_deudor');
     if (error) { alert('No se pudo activar: ' + error.message); return; }
-    if (!data || !data.length) { alert('No se aplicó el cambio (el residente ya no está programado). Recarga la página.'); }
+    if (!data || !data.length) { alert('No se aplicó el cambio (el residente ya no está programado). Recargue la página.'); }
     await loadDashboard();
   }
 
@@ -1409,7 +1409,7 @@
       .eq('estado_contacto', 'Baja')
       .select('id_deudor');
     if (error) { alert('No se pudo reactivar: ' + error.message); return; }
-    if (!data || !data.length) { alert('No se aplicó el cambio (el residente ya no está dado de baja). Recarga la página.'); }
+    if (!data || !data.length) { alert('No se aplicó el cambio (el residente ya no está dado de baja). Recargue la página.'); }
     await loadDashboard();
   }
 
@@ -1449,12 +1449,12 @@
   async function corregirMontoPago(idPago, idDeudor, montoAnterior) {
     const input = $(`hist-monto-${idPago}`);
     const nuevo = Number(input ? input.value : NaN);
-    if (!isFinite(nuevo) || nuevo < 0) { alert('Ingresa un monto válido (0 o mayor).'); return; }
+    if (!isFinite(nuevo) || nuevo < 0) { alert('Ingrese un monto válido (0 o mayor).'); return; }
     if (nuevo === montoAnterior) { alert('El monto no cambió.'); return; }
 
     const { data: deudorRow, error: errSel } = await supabaseClient
       .from('deudores').select('adeudo_total, estado_contacto, nombre').eq('id_deudor', idDeudor).maybeSingle();
-    if (errSel || !deudorRow) { alert('No se pudo leer el saldo del residente. Recarga la página.'); return; }
+    if (errSel || !deudorRow) { alert('No se pudo leer el saldo del residente. Recargue la página.'); return; }
 
     const saldoActual = Number(deudorRow.adeudo_total || 0);
     const saldoNuevo = Math.max(0, Math.round((saldoActual + montoAnterior - nuevo) * 100) / 100);
@@ -1466,7 +1466,7 @@
       .from('pagos').update({ monto_pagado: nuevo, fecha_actualizacion: today })
       .eq('id_pago', idPago).eq('estado_pago', 'Confirmado').select('id_pago');
     if (errPago) { alert('No se pudo corregir el pago: ' + errPago.message); return; }
-    if (!pagoUpd || !pagoUpd.length) { alert('No se aplicó el cambio (sin permiso o el pago ya no está confirmado). Recarga la página.'); return; }
+    if (!pagoUpd || !pagoUpd.length) { alert('No se aplicó el cambio (sin permiso o el pago ya no está confirmado). Recargue la página.'); return; }
 
     const cambios = { adeudo_total: saldoNuevo, fecha_actualizacion: today };
     if (saldoNuevo === 0) cambios.estado_contacto = 'Pagado';
@@ -1523,7 +1523,7 @@
   async function confirmarPago(idPago, idDeudor, tieneConvenio) {
     const input = $(`monto-${idPago}`);
     const monto = Number(input ? input.value : 0);
-    if (!monto || monto <= 0) { alert('Ingresa un monto válido antes de confirmar.'); return; }
+    if (!monto || monto <= 0) { alert('Ingrese un monto válido antes de confirmar.'); return; }
 
     const today = new Date().toISOString().split('T')[0];
 
@@ -1564,7 +1564,7 @@
       .eq('estado_contacto', 'Escalado_Reabierto')
       .select('id_deudor');
     if (error) { alert(mensajeError + ': ' + error.message); return; }
-    if (!data || !data.length) { alert('No se aplicó el cambio: el estado del residente ya no es "Escribió tras el cierre". Recarga la página.'); }
+    if (!data || !data.length) { alert('No se aplicó el cambio: el estado del residente ya no es "Escribió tras el cierre". Recargue la página.'); }
     await loadDashboard();
   }
 
@@ -1593,7 +1593,7 @@
     const texto = prompt(`Saldo pendiente actual de ${nombre}: $${Number(saldoActual).toLocaleString()}\n\nEscribe el nuevo saldo pendiente (solo números, sin $ ni comas):`, String(saldoActual));
     if (texto === null) return;
     const nuevo = Number(String(texto).replace(/[$,\s]/g, ''));
-    if (!isFinite(nuevo) || nuevo < 0) { alert('Ingresa un monto válido (0 o mayor).'); return; }
+    if (!isFinite(nuevo) || nuevo < 0) { alert('Ingrese un monto válido (0 o mayor).'); return; }
     if (nuevo === Number(saldoActual)) return;
     const aviso = nuevo === 0 ? '\n\nCon saldo $0 el residente quedará como "Pagado" y Lexia dejará de cobrarle.' : '';
     if (!confirm(`¿Cambiar el saldo de ${nombre} de $${Number(saldoActual).toLocaleString()} a $${nuevo.toLocaleString()}?${aviso}`)) return;
@@ -1606,12 +1606,12 @@
       .eq('id_deudor', idDeudor)
       .select('id_deudor');
     if (error) { alert('No se pudo corregir el saldo: ' + error.message); return; }
-    if (!data || !data.length) { alert('No se aplicó el cambio (sin permiso o el residente ya no existe). Recarga la página.'); return; }
+    if (!data || !data.length) { alert('No se aplicó el cambio (sin permiso o el residente ya no existe). Recargue la página.'); return; }
     await loadDashboard();
   }
 
   async function reintentarEnvio(idDeudor, intentos) {
-    if (!confirm('¿Reintentar el envío? Verifica antes que el teléfono del residente sea correcto. Lexia lo intentará de nuevo en la próxima corrida automática (lunes a sábado).')) return;
+    if (!confirm('¿Reintentar el envío? Verifique antes que el teléfono del residente sea correcto. Lexia lo intentará de nuevo en la próxima corrida automática (lunes a sábado).')) return;
     const ayer = new Date(Date.now() - 86400000).toISOString().split('T')[0];
     const { data, error } = await supabaseClient
       .from('deudores')
@@ -1620,7 +1620,7 @@
       .eq('estado_contacto', 'Error_Envio')
       .select('id_deudor');
     if (error) { alert('No se pudo reintentar el envío: ' + error.message); return; }
-    if (!data || !data.length) { alert('No se aplicó el cambio: el estado del residente ya no es "Error de envío". Recarga la página.'); }
+    if (!data || !data.length) { alert('No se aplicó el cambio: el estado del residente ya no es "Error de envío". Recargue la página.'); }
     await loadDashboard();
   }
 
@@ -1929,13 +1929,13 @@
     const rechazados = pagos.filter(p => p.estado_pago === 'Rechazado').length;
 
     const acciones = [];
-    if (pendientesPago > 0) acciones.push(`💰 ${pendientesPago} pago(s) reportado(s) esperando tu confirmación`);
+    if (pendientesPago > 0) acciones.push(`💰 ${pendientesPago} pago(s) reportado(s) esperando su confirmación`);
     if (conveniosEnviados > 0) acciones.push(`📄 ${conveniosEnviados} convenio(s) enviados esperando firma del residente`);
     if (escalados > 0) acciones.push(`⚖️ ${escalados} residente(s) escalados a abogado — dales seguimiento legal`);
-    if (reabiertos > 0) acciones.push(`📩 ${reabiertos} residente(s) escribieron después del cierre — usa los botones de la tabla de residentes para retomar el plan de cobro o continuar por la vía legal`);
+    if (reabiertos > 0) acciones.push(`📩 ${reabiertos} residente(s) escribieron después del cierre — use los botones de la tabla de residentes para retomar el plan de cobro o continuar por la vía legal`);
     if (cerrados > 0) acciones.push(`📁 ${cerrados} cuenta(s) cerradas por falta de respuesta, pendientes de decisión de la administración`);
-    if (retrasados > 0) acciones.push(`🔴 ${retrasados} residente(s) con pagos de convenio atrasados (morosos retrasados) — Lexia ya les envió el aviso; revisa en la tabla de residentes`);
-    if (conError > 0) acciones.push(`📵 ${conError} residente(s) con error de envío de WhatsApp — revisa que su teléfono sea correcto y usa "Reintentar envío" en la tabla de residentes`);
+    if (retrasados > 0) acciones.push(`🔴 ${retrasados} residente(s) con pagos de convenio atrasados (morosos retrasados) — Lexia ya les envió el aviso; revise la tabla de residentes`);
+    if (conError > 0) acciones.push(`📵 ${conError} residente(s) con error de envío de WhatsApp — revise que su teléfono sea correcto y use "Reintentar envío" en la tabla de residentes`);
     if (!acciones.length) acciones.push('🎉 Sin pendientes urgentes por ahora.');
 
     const recuperado = pagos.filter(p => p.estado_pago === 'Confirmado').reduce((s, p) => s + Number(p.monto_pagado || 0), 0);
@@ -2064,7 +2064,7 @@
       .eq('id_administracion', idAdministracion)
       .select('id_administracion');
     if (error) { alert('No se pudo cambiar el estado de Lexia: ' + error.message); return; }
-    if (!data || !data.length) { alert('No se aplicó el cambio (sin permiso o la Administración ya no existe). Recarga la página.'); return; }
+    if (!data || !data.length) { alert('No se aplicó el cambio (sin permiso o la Administración ya no existe). Recargue la página.'); return; }
 
     await loadDashboardDireccion();
   }
@@ -2172,7 +2172,7 @@
     const valor = raw === '' ? null : parseInt(raw, 10);
 
     if (raw !== '' && (isNaN(valor) || valor < 0)) {
-      alert('Ingresa un número entero válido (0 o más), o déjalo vacío para borrar el dato.');
+      alert('Ingrese un número entero válido (0 o más), o déjelo vacío para borrar el dato.');
       return;
     }
 
@@ -2349,9 +2349,9 @@
       const rows = parseCondominiosSheet(workbook);
 
       if (rows.length === 0) {
-        showErrorCondo('No se encontró la hoja "Datos del Condominio" (o no tiene la columna ID_Condominio). Verifica que el formato sea correcto.');
+        showErrorCondo('No se encontró la hoja "Datos del Condominio" (o no tiene la columna ID_Condominio). Verifique que el formato sea correcto.');
         btnProcessCondoEl.disabled = false;
-        btnProcessCondoEl.textContent = '🚀 Procesar y cargar a Supabase';
+        btnProcessCondoEl.textContent = '🚀 Procesar archivo';
         hide(progressCondoEl);
         return;
       }
@@ -2448,7 +2448,7 @@
     }
 
     btnProcessCondoEl.disabled = false;
-    btnProcessCondoEl.textContent = '🚀 Procesar y cargar a Supabase';
+    btnProcessCondoEl.textContent = '🚀 Procesar archivo';
   }
 
   // ── SELECCIÓN DE ARCHIVO (misma lógica de siempre) ──────────
@@ -2564,7 +2564,7 @@
     }
     const targetCondo = uploadTargetCondoId();
     if (!targetCondo) {
-      showError('Selecciona primero UN condominio específico arriba (no "Todos") para saber a dónde cargar este archivo.');
+      showError('Seleccione primero UN condominio específico arriba (no "Todos") para saber a dónde cargar este archivo.');
       selectedFile = null;
       hide(fileInfoEl); hide(btnProcessEl);
       return;
@@ -2580,7 +2580,7 @@
   async function processFile() {
     if (!selectedFile) return;
     const targetCondo = uploadTargetCondoId();
-    if (!targetCondo) { showError('Selecciona un condominio específico arriba antes de cargar.'); return; }
+    if (!targetCondo) { showError('Seleccione un condominio específico arriba antes de cargar.'); return; }
 
     btnProcessEl.disabled = true;
     btnProcessEl.textContent = '⏳ Procesando...';
@@ -2650,9 +2650,9 @@
       }
 
       if (allRows.length === 0) {
-        showError('No se encontraron filas válidas en el archivo. Verifica que el formato sea correcto.');
+        showError('No se encontraron filas válidas en el archivo. Verifique que el formato sea correcto.');
         btnProcessEl.disabled = false;
-        btnProcessEl.textContent = '🚀 Procesar y cargar a Supabase';
+        btnProcessEl.textContent = '🚀 Procesar archivo';
         hide(progressEl);
         return;
       }
@@ -2790,7 +2790,7 @@
     }
 
     btnProcessEl.disabled = false;
-    btnProcessEl.textContent = '🚀 Procesar y cargar a Supabase';
+    btnProcessEl.textContent = '🚀 Procesar archivo';
   }
 
   // ── CARGADOR: Actualizar MI condominio (autoservicio, Portal de Administradores) ──
@@ -2842,7 +2842,7 @@
     }
     const targetCondo = uploadTargetCondoId();
     if (!targetCondo) {
-      showErrorMiCondo('Selecciona primero UN condominio específico arriba (no "Todos").');
+      showErrorMiCondo('Seleccione primero UN condominio específico arriba (no "Todos").');
       selectedFileMiCondo = null;
       hide(fileInfoMiCondoEl); hide(btnProcessMiCondoEl);
       return;
@@ -2858,7 +2858,7 @@
   async function processFileMiCondo() {
     if (!selectedFileMiCondo) return;
     const targetCondo = uploadTargetCondoId();
-    if (!targetCondo) { showErrorMiCondo('Selecciona un condominio específico arriba antes de cargar.'); return; }
+    if (!targetCondo) { showErrorMiCondo('Seleccione un condominio específico arriba antes de cargar.'); return; }
 
     btnProcessMiCondoEl.disabled = true;
     btnProcessMiCondoEl.textContent = '⏳ Procesando...';
@@ -2889,14 +2889,14 @@
 
       if (!row) {
         const idsEncontrados = rows.map(r => r.id_condominio).join(', ');
-        showErrorMiCondo(`Ninguna fila del archivo tiene el ID_Condominio "${targetCondo}" (encontramos: ${idsEncontrados}). Corrige la columna ID_Condominio en el Excel para que coincida exacto y vuelve a intentar — por seguridad no adivinamos cuál fila es la tuya.`);
+        showErrorMiCondo(`Ninguna fila del archivo tiene el ID_Condominio "${targetCondo}" (encontramos: ${idsEncontrados}). Corrija la columna ID_Condominio en el Excel para que coincida exactamente y vuelva a intentarlo; por seguridad no adivinamos cuál fila es la suya.`);
         btnProcessMiCondoEl.disabled = false;
         btnProcessMiCondoEl.textContent = '🚀 Procesar y actualizar mi condominio';
         hide(progressMiCondoEl);
         return;
       }
 
-      progressTextMiCondoEl.textContent = 'Actualizando tu condominio...';
+      progressTextMiCondoEl.textContent = 'Actualizando su condominio...';
       progressBarMiCondoEl.style.transform = 'scaleX(0.5)';
 
       // Nunca incluimos administrador/id_administracion aquí: esa
