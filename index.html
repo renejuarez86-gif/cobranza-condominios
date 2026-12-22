@@ -755,7 +755,7 @@
 
     <div class="card" id="bajasCard" style="display:none;">
       <h3>🗂 Residentes dados de baja</h3>
-      <p class="hint">Residentes que ya no venían en el archivo de morosidad y se dieron de baja al cargarlo. Lexia no los contacta y no cuentan en los indicadores. Su historial se conserva; si alguno vuelve a estar en mora, aparecerá de nuevo al subirlo en el archivo, o puede reactivarlo aquí.</p>
+      <p class="hint">Residentes dados de baja con el botón 🚫 o porque ya no venían en el archivo de morosidad. Lexia no los contacta y no cuentan en los indicadores. Su historial se conserva; si alguno vuelve a estar en mora, aparecerá de nuevo al subirlo en el archivo, o puede reactivarlo aquí.</p>
       <div class="tablewrap" id="bajasWrap"></div>
     </div>
 
@@ -869,6 +869,16 @@
       <h3>💼 Recuperación por Administración</h3>
       <p class="hint">Cuánto ha recuperado cada Administración hasta ahora, para comparar de un vistazo el desempeño entre clientes.</p>
       <div class="chart-wrap chart-wrap-tall"><canvas id="chartRecuperacionAdmin"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h3>🚫 Dar de baja a un residente</h3>
+      <p class="hint">Para casos fuera del seguimiento normal (falleció, vendió la casa, asunto legal, error de carga), sin esperar al archivo del mes. Busque por nombre, teléfono o lote. Con la baja, Lexia deja de enviarle mensajes y recordatorios, y si escribe recibe un mensaje neutro. El historial se conserva y se puede reactivar.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 12px;">
+        <input type="text" id="buscarResidenteInput" placeholder="Nombre, teléfono o lote" style="flex:1; min-width:220px; padding:8px 10px; border:1px solid var(--color-border); border-radius:8px;" onkeydown="if (event.key === 'Enter') buscarResidenteDireccion()">
+        <button class="btn-mini btn-confirmar" onclick="buscarResidenteDireccion()">🔎 Buscar</button>
+      </div>
+      <div class="tablewrap" id="buscarResidenteWrap"></div>
     </div>
 
     <div class="card">
@@ -1167,7 +1177,7 @@
 
     const { data: deudores } = await supabaseClient
       .from('deudores')
-      .select('id_deudor, nombre, lote, tipo, telefono, adeudo_total, meses_atraso, motivo_adeudo, nivel_disposicion, probabilidad, estado_contacto, intentos_contacto, fecha_inicio_contacto, id_condominio')
+      .select('id_deudor, nombre, lote, tipo, telefono, adeudo_total, meses_atraso, motivo_adeudo, nivel_disposicion, probabilidad, estado_contacto, intentos_contacto, fecha_inicio_contacto, id_condominio, motivo_baja, fecha_baja, baja_por')
       .in('id_condominio', ids);
 
     const { data: convenios } = await supabaseClient
@@ -1296,7 +1306,7 @@
     const showCondo = currentCondoId === 'ALL';
     // La columna de acciones solo aparece si algún residente escribió después del cierre
     const hayReabiertos = !soloLectura && rows.some(d => ['Escalado_Reabierto', 'Error_Envio', 'Programado'].includes(d.estado_contacto));
-    let html = `<table><thead><tr><th>Nombre</th><th>Lote</th>${showCondo ? '<th>Condominio</th>' : ''}<th>Saldo</th><th>Meses atraso</th><th>Motivo</th><th>Disposición</th><th>Estado</th><th>Próximo pago</th>${hayReabiertos ? '<th>Decisión</th>' : ''}</tr></thead><tbody>`;
+    let html = `<table><thead><tr><th>Nombre</th><th>Lote</th>${showCondo ? '<th>Condominio</th>' : ''}<th>Saldo</th><th>Meses atraso</th><th>Motivo</th><th>Disposición</th><th>Estado</th><th>Próximo pago</th>${hayReabiertos ? '<th>Decisión</th>' : ''}${soloLectura ? '' : '<th>Baja</th>'}</tr></thead><tbody>`;
     for (const d of rows) {
       const idAttr = escapeHtml(d.id_deudor);
       let decision = '';
@@ -1319,6 +1329,7 @@
         <td>${estadoBadge(d.estado_contacto)}${d.estado_contacto === 'Programado' ? `<div class="muted" style="margin-top:4px;">${d.fecha_inicio_contacto ? 'Inicia el ' + fechaCorta(d.fecha_inicio_contacto) : 'Sin fecha de inicio'}</div>` : ''}${alertaAtraso(d.id_deudor)}</td>
         <td>${proximoPago(d.id_deudor)}</td>
         ${hayReabiertos ? `<td>${decision}</td>` : ''}
+        ${soloLectura ? '' : `<td><button class="btn-mini btn-rechazar" title="Dar de baja: Lexia deja de darle seguimiento" data-id="${idAttr}" data-nombre="${escapeHtml(d.nombre)}" onclick="darDeBajaResidente(this.dataset.id, this.dataset.nombre)">🚫 Dar de baja</button></td>`}
       </tr>`;
     }
     html += '</tbody></table>';
@@ -1385,13 +1396,15 @@
     if (!bajas.length) { card.style.display = 'none'; wrap.innerHTML = ''; return; }
     card.style.display = '';
     const showCondo = currentCondoId === 'ALL';
-    let html = `<table><thead><tr><th>Nombre</th><th>Lote</th>${showCondo ? '<th>Condominio</th>' : ''}<th>Último saldo</th><th>Acción</th></tr></thead><tbody>`;
+    let html = `<table><thead><tr><th>Nombre</th><th>Lote</th>${showCondo ? '<th>Condominio</th>' : ''}<th>Último saldo</th><th>Motivo</th><th>Fecha</th><th>Acción</th></tr></thead><tbody>`;
     for (const d of bajas) {
       html += `<tr>
         <td>${escapeHtml(d.nombre)}</td>
         <td>${escapeHtml(d.lote)}</td>
         ${showCondo ? `<td>${escapeHtml(nombreCondo(d.id_condominio))}</td>` : ''}
         <td>$${Number(d.adeudo_total || 0).toLocaleString()}</td>
+        <td>${escapeHtml(d.motivo_baja || 'Ya no venía en el archivo')}${d.baja_por ? `<div class="muted">por ${escapeHtml(d.baja_por)}</div>` : ''}</td>
+        <td>${d.fecha_baja ? escapeHtml(fechaCorta(d.fecha_baja)) : '—'}</td>
         <td><button class="btn-mini btn-confirmar" data-id="${escapeHtml(d.id_deudor)}" data-nombre="${escapeHtml(d.nombre)}" onclick="reactivarResidente(this.dataset.id, this.dataset.nombre)">↻ Reactivar</button></td>
       </tr>`;
     }
@@ -1401,16 +1414,63 @@
 
   async function reactivarResidente(idDeudor, nombre) {
     if (!confirm(`¿Reactivar a ${nombre}? Volverá al tablero y Lexia le enviará de nuevo el mensaje inicial en la próxima corrida automática (lunes a sábado).`)) return;
-    const today = new Date().toISOString().split('T')[0];
+    const { data, error } = await supabaseClient.rpc('fn_reactivar_deudor', { p_id_deudor: idDeudor });
+    if (error) { alert('No se pudo reactivar: ' + error.message); return; }
+    if (data !== 'ok') { alert('No se aplicó el cambio (el residente ya no está dado de baja). Recargue la página.'); }
+    if (esSuperAdministrador) { buscarResidenteDireccion(); } else { await loadDashboard(); }
+  }
+
+  // Panel de Dirección: buscar un residente en todos los condominios para darlo de baja o reactivarlo
+  async function buscarResidenteDireccion() {
+    const wrap = $('buscarResidenteWrap'), input = $('buscarResidenteInput');
+    if (!wrap || !input) return;
+    const q = input.value.replace(/[,()*%\\]/g, ' ').trim();
+    if (q.length < 2) { wrap.innerHTML = '<p class="empty">Escriba al menos 2 letras o números.</p>'; return; }
+    wrap.innerHTML = '<p class="empty">Buscando…</p>';
     const { data, error } = await supabaseClient
       .from('deudores')
-      .update({ estado_contacto: 'Pendiente', intentos_contacto: 0, fecha_actualizacion: today })
-      .eq('id_deudor', idDeudor)
-      .eq('estado_contacto', 'Baja')
-      .select('id_deudor');
-    if (error) { alert('No se pudo reactivar: ' + error.message); return; }
-    if (!data || !data.length) { alert('No se aplicó el cambio (el residente ya no está dado de baja). Recargue la página.'); }
-    await loadDashboard();
+      .select('id_deudor, nombre, lote, telefono, adeudo_total, estado_contacto, id_condominio, motivo_baja, fecha_baja, baja_por')
+      .or(`nombre.ilike.*${q}*,telefono.ilike.*${q}*,lote.ilike.*${q}*`)
+      .order('nombre')
+      .limit(30);
+    if (error) { wrap.innerHTML = `<p class="empty">No se pudo buscar: ${escapeHtml(error.message)}</p>`; return; }
+    if (!data || !data.length) { wrap.innerHTML = '<p class="empty">No se encontró ningún residente con ese dato.</p>'; return; }
+    const ids = [...new Set(data.map(d => d.id_condominio))];
+    const { data: condos } = await supabaseClient.from('condominios').select('id_condominio, nombre_condominio').in('id_condominio', ids);
+    const nombres = {};
+    (condos || []).forEach(c => { nombres[c.id_condominio] = c.nombre_condominio || c.id_condominio; });
+    let html = '<table><thead><tr><th>Nombre</th><th>Lote</th><th>Condominio</th><th>Saldo</th><th>Estado</th><th>Acción</th></tr></thead><tbody>';
+    for (const d of data) {
+      const attrs = `data-id="${escapeHtml(d.id_deudor)}" data-nombre="${escapeHtml(d.nombre)}"`;
+      const accion = d.estado_contacto === 'Baja'
+        ? `<button class="btn-mini btn-confirmar" ${attrs} onclick="reactivarResidente(this.dataset.id, this.dataset.nombre)">↻ Reactivar</button>
+           <div class="muted" style="margin-top:4px;">${escapeHtml(d.motivo_baja || 'Ya no venía en el archivo')}${d.fecha_baja ? ' · ' + escapeHtml(fechaCorta(d.fecha_baja)) : ''}${d.baja_por ? ' · ' + escapeHtml(d.baja_por) : ''}</div>`
+        : `<button class="btn-mini btn-rechazar" ${attrs} onclick="darDeBajaResidente(this.dataset.id, this.dataset.nombre)">🚫 Dar de baja</button>`;
+      html += `<tr>
+        <td>${escapeHtml(d.nombre)}</td>
+        <td>${escapeHtml(d.lote)}</td>
+        <td>${escapeHtml(nombres[d.id_condominio] || d.id_condominio)}</td>
+        <td>$${Number(d.adeudo_total || 0).toLocaleString()}</td>
+        <td>${estadoBadge(d.estado_contacto)}</td>
+        <td>${accion}</td>
+      </tr>`;
+    }
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+
+  // Baja manual de un residente (fuera del archivo mensual): fallecimiento, venta de la casa,
+  // asunto legal, error de carga, etc. Lexia deja de enviarle mensajes y, si escribe, recibe
+  // un mensaje neutro. Supabase valida el permiso (fn_dar_de_baja_deudor).
+  async function darDeBajaResidente(idDeudor, nombre) {
+    const motivo = prompt(`Dar de baja a ${nombre}\n\nLexia dejará de enviarle mensajes y recordatorios, y si escribe recibirá un mensaje neutro. Su historial se conserva y se puede reactivar.\n\nEscriba el motivo de la baja (por ejemplo: vendió la casa, falleció, asunto legal, error de carga):`);
+    if (motivo === null) return;
+    if (!motivo.trim()) { alert('Escriba el motivo de la baja.'); return; }
+    if (!confirm(`¿Confirma la baja de ${nombre}?\n\nMotivo: ${motivo.trim()}`)) return;
+    const { data, error } = await supabaseClient.rpc('fn_dar_de_baja_deudor', { p_id_deudor: idDeudor, p_motivo: motivo.trim() });
+    if (error) { alert('No se pudo dar de baja: ' + error.message); return; }
+    if (data === 'ya_estaba') alert('Este residente ya estaba dado de baja.');
+    if (esSuperAdministrador) { buscarResidenteDireccion(); } else { await loadDashboard(); }
   }
 
   // ── HISTORIAL DE PAGOS ───────────────────────────────────────
@@ -1541,7 +1601,14 @@
       .maybeSingle();
 
     const saldoActual = Number((deudorRow && deudorRow.adeudo_total) || 0);
-    const nuevoSaldo = Math.max(0, saldoActual - monto);
+    let nuevoSaldo = Math.max(0, saldoActual - monto);
+    // Si con este pago quedó liquidado su convenio firmado, termina: la condonación del convenio
+    // se aplica al cumplirlo, así que el saldo queda en 0 y Lexia deja de darle seguimiento.
+    if (tieneConvenio && nuevoSaldo > 0) {
+      const { data: seg } = await supabaseClient
+        .from('v_seguimiento_convenios').select('liquidado').eq('id_deudor', idDeudor);
+      if ((seg || []).some(x => x.liquidado)) nuevoSaldo = 0;
+    }
     // Con convenio firmado, un pago parcial no regresa al residente a negociación: sigue con su convenio
     const nuevoEstado = nuevoSaldo <= 0 ? 'Pagado' : (tieneConvenio ? 'Convenio_Firmado' : 'En_Negociacion');
 
@@ -2738,9 +2805,13 @@
 
           if (existing) {
             // Si estaba dado de baja y vuelve a venir en el archivo, se reactiva desde cero
-            if (existing.estado_contacto === 'Baja') {
+            // Lo mismo si estaba Pagado y vuelve a venir con adeudo en el archivo del mes
+            if (existing.estado_contacto === 'Baja' || existing.estado_contacto === 'Pagado') {
               record.estado_contacto = 'Pendiente';
               record.intentos_contacto = 0;
+              record.motivo_baja = null;
+              record.fecha_baja = null;
+              record.baja_por = null;
               reactivados++;
             }
             const { error: updateError } = await supabaseClient
@@ -2769,7 +2840,7 @@
         const today = new Date().toISOString().split('T')[0];
         const { data: bajaData, error: bajaErr } = await supabaseClient
           .from('deudores')
-          .update({ estado_contacto: 'Baja', fecha_actualizacion: today })
+          .update({ estado_contacto: 'Baja', fecha_actualizacion: today, motivo_baja: 'Ya no venía en el archivo de morosidad', fecha_baja: new Date().toISOString() })
           .in('id_deudor', faltantes.map(d => d.id_deudor))
           .select('id_deudor');
         if (bajaErr) { errorMessages.push(`No se pudieron dar de baja los residentes que ya no venían: ${bajaErr.message}`); }
@@ -2959,7 +3030,7 @@
   }
 
   // Cuentas de presentación: ninguna acción que modifica datos se ejecuta (Supabase también las rechaza)
-  ['activarProgramado', 'reactivarResidente', 'corregirMontoPago', 'confirmarPago', 'retomarPlanCobro',
+  ['activarProgramado', 'reactivarResidente', 'darDeBajaResidente', 'corregirMontoPago', 'confirmarPago', 'retomarPlanCobro',
    'continuarViaLegal', 'corregirSaldo', 'reintentarEnvio', 'rechazarPago'].forEach(nombre => {
     const original = window[nombre];
     if (typeof original !== 'function') return;
