@@ -809,7 +809,7 @@
     </div>
 
     <div class="card solo-escritura">
-      <h3>🏦 Actualizar datos bancarios y reglas de negociación de su condominio</h3>
+      <h3>🏦 Actualizar datos bancarios y reglas de convenio de su condominio</h3>
       <p class="hint">Suba la misma plantilla (pestaña "Datos del Condominio") para actualizar la cuenta bancaria, enganche o condonación del condominio que tiene seleccionado arriba. Solo se actualiza SU condominio, sin importar qué otras filas traiga el archivo; nunca se toca el de otro administrador. No se usa para dar de alta un condominio nuevo (eso lo hace el equipo de Lexia).</p>
 
       <div style="margin:10px 0 14px; padding:10px 12px; border-radius:8px; background:var(--color-surface-alt); border:1px solid var(--color-border); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;">
@@ -884,7 +884,7 @@
     </div>
 
     <div class="card">
-      <h3>🏦 Cargar datos bancarios y reglas de negociación por condominio</h3>
+      <h3>🏦 Cargar datos bancarios y reglas de convenio por condominio</h3>
       <p class="hint">Suba la plantilla de Excel (pestaña "Datos del Condominio") para dar de alta un condominio nuevo o actualizar su cuenta bancaria, enganche y condonación. Puede traer una fila o varias — cada fila crea o actualiza un condominio, según su ID_Condominio. No hace falta seleccionar un condominio arriba: cada fila trae el suyo.</p>
 
       <div style="margin:10px 0 14px; padding:10px 12px; border-radius:8px; background:var(--color-surface-alt); border:1px solid var(--color-border); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;">
@@ -2239,8 +2239,15 @@
   // Busca, entre todas las hojas del archivo, la primera con una columna
   // "ID_Condominio" en sus primeras 20 filas (detección por nombre de
   // encabezado, no por posición — para tolerar que alguien reordene columnas).
+  // La hoja de instrucciones de la plantilla v2 trae la palabra
+  // "ID_Condominio" en una tabla explicativa: se ignora siempre.
+  function esHojaInstrucciones(sheetName) {
+    return /^\s*instrucci/i.test(String(sheetName || ''));
+  }
+
   function parseCondominiosSheet(workbook) {
     for (const sheetName of workbook.SheetNames) {
+      if (esHojaInstrucciones(sheetName)) continue;
       const sheet = workbook.Sheets[sheetName];
       const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: null, blankrows: false });
 
@@ -2255,7 +2262,8 @@
             if (key in CONDO_HEADERS) map[CONDO_HEADERS[key]] = i;
           }
         });
-        if ('idCondominio' in map) { headerIndex = r; colMap = map; break; }
+        // Fila de encabezados real: ID_Condominio + al menos otra columna conocida
+        if ('idCondominio' in map && Object.keys(map).length >= 2) { headerIndex = r; colMap = map; break; }
       }
       if (headerIndex === -1) continue;
 
@@ -2594,6 +2602,7 @@
       const allRows = [];
 
       for (const sheetName of workbook.SheetNames) {
+        if (esHojaInstrucciones(sheetName)) continue;
         const sheet = workbook.Sheets[sheetName];
         const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: null, blankrows: false });
 
